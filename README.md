@@ -1,29 +1,66 @@
-# Demo Web Shop Automation Project
+# Demo Web Shop UI Test Automation Framework
 
-This repository contains an automated testing framework 
-designed for the **Tricentis Demo Web Shop** e-commerce platform. 
-The goal of this project is to practice test automation, 
-implement best practices, and ensure the quality 
-of core user journeys on the website.
+Automated end-to-end UI tests for the [Tricentis Demo Web Shop](https://demowebshop.tricentis.com/) e-commerce platform built with **Python**, **Pytest**, and **Selenium WebDriver**.
 
-**Target Website:** 
-https://demowebshop.tricentis.com/
+## Tech Stack & Features
+- **Architecture:** Page Object Model (POM) with a shared `BasePage` wrapper
+- **Test Framework:** Pytest (custom browser & authentication fixtures, `@pytest.mark.parametrize`)
+- **Test Data:** Data classes (`@dataclass`) & dynamic unique email generation via `uuid`
+- **End-to-End Flows:** Customer registration, authentication, shopping cart management, and multi-step one-page checkout
+- **Logging:** Dual logging (`FileHandler` for full `DEBUG` logs + `StreamHandler` for `INFO` console output) with password masking
+- **Security:** Credentials managed via environment variables (`.env`)
 
-## Project Overview
-The project focuses on automating functional end-to-end (E2E) scenarios,
-ensuring that critical business flows work seamlessly. 
+## Project Structure
+```text
+├── models/             # Data models (User, BillingAddress)
+├── pages/              # Page Object classes (BasePage, LoginPage, RegistrationPage, ShopPage, CheckoutPage)
+├── tests/              # Pytest test suites (registration, login, end-to-end purchase flow)
+├── utils/              # Logger configuration and test data generators
+├── conftest.py         # Pytest fixtures (WebDriver setup & authentication)
+├── .env.example        # Environment variables template
+├── requirements.txt    # Project dependencies
+└── README.md           # Project documentation
+```
 
-### Key Features to Automate:
-**User Authentication:**
-Registration, login, and logout verification.
-**Shopping Cart & Wishlist:** 
-Adding/removing items, verifying cart calculations, and product updates.
-**Product Catalog:** 
-Global search functionality, category filtering, and sorting.
-**Checkout Flow:** 
-Simulating the complete step-by-step purchase process.
+## Setup & Installation
 
-## Tech Stack & Tools
-* **Language:** Python 3.x
-* **IDE:** PyCharm
-* **Version Control:** GitHub
+1. **Clone the repository:**
+   ```bash
+   git clone <your-repository-url>
+   cd DemoWebShop
+   ```
+
+2. **Create and activate a virtual environment:**
+   ```bash
+   python -m venv .venv
+   # Windows:
+   .venv\Scripts\activate
+   # macOS / Linux:
+   source .venv/bin/activate
+   ```
+
+3. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Configure environment variables:**
+   Copy `.env.example` to `.env` and fill in your test account credentials:
+   ```bash
+   cp .env.example .env
+   ```
+
+## Running Tests
+
+- **Run all tests:**
+  ```bash
+  pytest
+  ```
+
+- **Run a specific test file:**
+  ```bash
+  pytest tests/test_order.py
+  ```
+
+- **View detailed execution logs:**
+  After running tests, full `DEBUG` logs are saved to `test.log` in the project root.

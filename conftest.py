@@ -1,25 +1,29 @@
 """Pytest fixtures for Demo Web Shop browser setup and user authentication"""
 
 import logging
+import os
+
 import pytest
+from dotenv import load_dotenv
 from selenium import webdriver
 
 from models.user import User
 from pages.login_page import LoginPage
 from utils.logger_config import configure_logger
 
+load_dotenv()
+
 BASE_URL = "https://demowebshop.tricentis.com/"
 
 DEFAULT_USER = User(
-    name="Test",
-    lastname="User",
-    email="qa_shop_user@gmail.com",
-    password="TestPass!12345",
+    name=os.getenv("TEST_USER_NAME", "Test"),
+    lastname=os.getenv("TEST_USER_LASTNAME", "User"),
+    email=os.getenv("TEST_USER_EMAIL", ""),
+    password=os.getenv("TEST_USER_PASSWORD", ""),
 )
 
 configure_logger()
 logger = logging.getLogger(__name__)
-
 
 @pytest.fixture
 def driver(request):
