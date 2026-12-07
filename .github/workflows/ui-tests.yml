@@ -13,7 +13,13 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
+
       - run: pip install -r requirements.txt
 
-      - run: pytest tests/test_login.py --browser chrome --headless
-
+      - name: Run DemoWebShop UI tests
+        env:
+          TEST_USER_NAME: ${{ secrets.TEST_USER_NAME }}
+          TEST_USER_LASTNAME: ${{ secrets.TEST_USER_LASTNAME }}
+          TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+          TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+        run: pytest tests/ --browser chrome --headless
