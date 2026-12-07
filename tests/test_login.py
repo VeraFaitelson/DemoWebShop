@@ -11,7 +11,8 @@ def test_valid_login_success(driver):
     login_page = LoginPage(driver)
 
     login_page.open_login_page()
-    login_page.fill_login_form(DEFAULT_USER)
+    login_page.fill_login_form("121")
+    # login_page.fill_login_form(DEFAULT_USER)
     login_page.click_on_login_button()
 
     assert login_page.is_log_out_displayed()
